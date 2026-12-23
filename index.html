@@ -287,7 +287,7 @@
   const nf = new Intl.NumberFormat('en-US');
   function fmtUp(s){ const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60); return d?`${d}d ${h}h`:h?`${h}h ${m}m`:`${m}m`; }
   const API_BASE = CFG.apiBase || 'http://localhost:3000/api';
-  const DEMO_MODE = CFG.demoMode !== false;
+  const DEMO_MODE = !CFG.apiBase || CFG.demoMode === true;
   let maintenance = false;
   let pairingMode = CFG.mode || 'free';
   async function stats(){
@@ -313,6 +313,33 @@
       $('#go').disabled = maintenance;
     }catch{ $('#navDot').className='dot off'; $('#navStatus').textContent='Offline'; }
   }
+  async function checkConnection() {
+    if (DEMO_MODE) {
+      $('#navStatus').textContent = 'Demo mode';
+      $('#navDot').className = 'dot warn';
+      return false;
+    }
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), CFG.connectionTimeout || 10000);
+      const resp = await fetch(API_BASE + '/stats', { signal: controller.signal, cache: 'no-store' });
+      clearTimeout(timeout);
+      if (resp.ok) {
+        $('#navStatus').textContent = 'Connected';
+        $('#navDot').className = 'dot';
+        return true;
+      } else {
+        $('#navStatus').textContent = 'API error';
+        $('#navDot').className = 'dot warn';
+        return false;
+      }
+    } catch (e) {
+      $('#navStatus').textContent = 'Offline';
+      $('#navDot').className = 'dot off';
+      return false;
+    }
+  }
+  checkConnection();
   stats(); setInterval(stats, CFG.statsInterval || 15000);
   function loadingAnim(){
     const lis = $$('#ll li'); lis.forEach(l=>{l.className='';l.querySelector('.b').textContent=''}); let i=0;
@@ -384,7 +411,7 @@
       $('#regen').classList.add('ghost'); $('#copy').classList.remove('ghost'); $('#copy').textContent='Copy code';
       show('vCode'); startTimer(CFG.codeExpiry || 120); pollStatus(num);
     }catch{
-      stopLoading(); show('vForm'); showError('Could not reach the server. Check your connection and retry.');
+      stopLoading(); show('vForm'); showError('Could not reach the server. Check your connection and retry. (' + (DEMO_MODE ? 'Demo mode' : 'API: ' + API_BASE) + ')');
     }finally{
       btn.disabled=maintenance; btn.innerHTML='<span>Get my code</span><span aria-hidden="true">→</span>';
     }

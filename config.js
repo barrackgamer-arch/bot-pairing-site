@@ -9,9 +9,11 @@ window.PAIRING_CONFIG = {
   // API base URL - update this to your deployed bot panel URL
   // For local dev: 'http://localhost:3000/api'
   // For production: 'https://your-bot-panel.vercel.app/api'
-  apiBase: 'http://localhost:3000/api',
+  // Leave empty to use demo mode
+  apiBase: '',
 
-  // Demo mode - set to false when connecting to real bot
+  // Demo mode - auto-enabled when apiBase is empty
+  // Set to false and provide apiBase for real bot connection
   demoMode: true,
 
   // Max retries for failed API calls
@@ -32,4 +34,16 @@ window.PAIRING_CONFIG = {
 
   // Max polling duration (ms)
   maxPollDuration: 360000,
+
+  // Connection timeout (ms)
+  connectionTimeout: 10000,
+
+  // Enable/disable features
+  features: {
+    stats: true,
+    countrySelector: true,
+    languagePicker: true,
+    confetti: true,
+    webBackground: true,
+  },
 };
