@@ -18,13 +18,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
 </head>
 <body>
 <canvas id="web" aria-hidden="true"></canvas>
 <div class="bg-glow"></div><div class="grain"></div>
-
 <div class="banner" id="banner" role="status"></div>
-
 <header>
   <div class="nav">
     <a class="brand" href="#top"><img src="/logo.png" alt="" onerror="this.style.display='none'"><span>AMOLLODEV <b>AGENT</b></span></a>
@@ -33,7 +32,6 @@
     <a class="cta-sm" href="#pair">Connect</a>
   </div>
 </header>
-
 <main id="top">
   <div class="wrap hero">
     <div class="hero-copy reveal">
@@ -51,7 +49,6 @@
         <div class="kpi"><div class="n" id="kTotal"><span class="skel"></span></div><div class="l">Pairings</div></div>
       </div>
     </div>
-
     <div class="card reveal" id="pair">
       <div class="card-head">
         <img src="/logo.png" alt="Logo" onerror="this.style.display='none'">
@@ -62,7 +59,6 @@
         <div class="s" id="s2"><b>2</b>Code</div><hr>
         <div class="s" id="s3"><b>3</b>Connected</div>
       </div>
-
       <form class="view show" id="vForm" novalidate>
         <div id="errBox"></div>
         <label class="lbl" for="num">Your WhatsApp number</label>
@@ -90,7 +86,6 @@
         <button class="btn" id="go" type="submit"><span>Get my code</span><span aria-hidden="true">→</span></button>
         <p class="legal">By continuing, the bot will be added as a linked device on your WhatsApp.</p>
       </form>
-
       <div class="view loading" id="vLoad" aria-live="polite">
         <div class="radar"><img src="/logo.png" alt="" onerror="this.style.display='none'"></div>
         <ul id="ll">
@@ -99,7 +94,6 @@
           <li><span class="b"></span>Generating pairing code</li>
         </ul>
       </div>
-
       <div class="view codebox" id="vCode">
         <div class="k">Pairing code for <b id="cNum"></b></div>
         <div class="code" id="code" title="Tap to copy" aria-live="polite"></div>
@@ -120,7 +114,6 @@
         <div class="waiting"><span class="spin"></span>Waiting for your connection…</div>
         <button class="link" id="again" type="button">Change number</button>
       </div>
-
       <div class="view success" id="vDone">
         <div class="check"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div>
         <h3>Bot connected!</h3>
@@ -135,7 +128,6 @@
       </div>
     </div>
   </div>
-
   <section id="features">
     <div class="wrap">
       <div class="sec-title reveal">
@@ -144,4 +136,331 @@
         <p>Protection, media, group management and AI. Type <span class="inline-code">.menu</span> in WhatsApp to see everything.</p>
       </div>
       <div class="grid">
-        <div class="feat reveal"><div
+        <div class="feat reveal"><div class="ico">👁️</div><h3>Anti view-once</h3><p>Recover view-once photos and videos with <code>.vv</code>, or automatically with <code>.antivv on</code>.</p></div>
+        <div class="feat reveal"><div class="ico">🗑️</div><h3>Anti-delete</h3><p>Deleted messages are forwarded to you. Nothing gets past you.</p></div>
+        <div class="feat reveal"><div class="ico">🛡️</div><h3>Group protection</h3><p>Anti-link, anti-spam, anti-bot and anti-hijack to keep your groups clean.</p></div>
+        <div class="feat reveal"><div class="ico">🎵</div><h3>Downloads</h3><p>Music and videos from YouTube, TikTok, Instagram and more, right in chat.</p></div>
+        <div class="feat reveal"><div class="ico">🤖</div><h3>AI built-in</h3><p>Ask anything with <code>.ai</code> or <code>.gpt</code>.</p></div>
+        <div class="feat reveal"><div class="ico">🎨</div><h3>Stickers & fun</h3><p>Turn images and videos into stickers with <code>.sticker</code>, plus games and tools.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-title reveal"><span class="eyebrow">🚀 Simple and fast</span><h2>Connected in 4 steps</h2></div>
+      <div class="timeline">
+        <div class="tl reveal"><span class="num">01</span><h3>Pick your country</h3><p>Flag and dial code are added for you. No format errors.</p></div>
+        <div class="tl reveal"><span class="num">02</span><h3>Receive your code</h3><p>An 8-character code appears in seconds.</p></div>
+        <div class="tl reveal"><span class="num">03</span><h3>Paste it in WhatsApp</h3><p>Linked devices → Link with phone number.</p></div>
+        <div class="tl reveal"><span class="num">04</span><h3>Done</h3><p>The page turns green and the bot sends a welcome message.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-title reveal"><span class="eyebrow">❓ FAQ</span><h2>Frequently asked questions</h2></div>
+      <div class="faq">
+        <details class="reveal"><summary>Is it free?</summary><p>Yes. Pairing and all bot commands are free.</p></details>
+        <details class="reveal"><summary>My code doesn't work, what do I do?</summary><p>A code expires after about 2 minutes: tap "New code". Also check that the country picked is correct, and enter the code in "Link with phone number", not in the QR scanner.</p></details>
+        <details class="reveal"><summary>How do I disconnect the bot?</summary><p>In WhatsApp: Settings → Linked devices, tap the bot session then "Disconnect". The bot stops immediately.</p></details>
+        <details class="reveal"><summary>Are my messages safe?</summary><p>The bot works like a linked device (like WhatsApp Web). You keep control and can remove it at any time from your phone.</p></details>
+        <details class="reveal"><summary>The server is full, what do I do?</summary><p>Slots are limited. Come back a little later, slots free up regularly.</p></details>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Ready to pair? 🤖</h2>
+      <p>30 seconds, a code, and your WhatsApp levels up.</p>
+      <a class="btn" href="#pair">Connect my bot →</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="foot">
+    <a class="brand" href="#top"><img src="/logo.png" alt="" onerror="this.style.display='none'"><span>AMOLLODEV <b>AGENT</b></span></a>
+    <span>By DevGaara 𓂀 · Online since <span id="up">—</span></span>
+    <span>© <span id="yr"></span></span>
+  </div>
+</footer>
+<div class="mcta" id="mcta"><a class="btn" href="#pair">Connect my bot →</a></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(() => {
+  const CFG = window.PAIRING_CONFIG || {};
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const C = [
+    ['KE','Kenya','254'],['HT','Haïti','509'],['FR','France','33'],['US','USA / Canada','1'],['DO','Dominican Rep.','1'],
+    ['NG','Nigeria','234'],['CI','Côte d’Ivoire','225'],['SN','Sénégal','221'],['CM','Cameroun','237'],['CD','DR Congo','243'],
+    ['CG','Congo','242'],['BJ','Bénin','229'],['TG','Togo','228'],['BF','Burkina Faso','226'],['ML','Mali','223'],
+    ['NE','Niger','227'],['GN','Guinée','224'],['GA','Gabon','241'],['TD','Tchad','235'],['CF','Centrafrique','236'],
+    ['MG','Madagascar','261'],['RW','Rwanda','250'],['BI','Burundi','257'],['MA','Maroc','212'],['DZ','Algérie','213'],
+    ['TN','Tunisie','216'],['GH','Ghana','233'],['ZA','South Africa','27'],['TZ','Tanzanie','255'],['UG','Ouganda','256'],
+    ['ET','Éthiopie','251'],['ZM','Zambie','260'],['ZW','Zimbabwe','263'],['MZ','Mozambique','258'],['BE','Belgique','32'],
+    ['CH','Suisse','41'],['LU','Luxembourg','352'],['MC','Monaco','377'],['GB','United Kingdom','44'],['DE','Allemagne','49'],
+    ['ES','Espagne','34'],['IT','Italie','39'],['PT','Portugal','351'],['NL','Pays-Bas','31'],['IE','Irlande','353'],
+    ['RU','Russie','7'],['TR','Turquie','90'],['BR','Brésil','55'],['MX','Mexique','52'],['AR','Argentine','54'],
+    ['CL','Chili','56'],['CO','Colombie','57'],['VE','Venezuela','58'],['PE','Pérou','51'],['CU','Cuba','53'],
+    ['JM','Jamaïque','1'],['GP','Guadeloupe','590'],['MQ','Martinique','596'],['GF','Guyane','594'],['RE','La Réunion','262'],
+    ['IN','Inde','91'],['PK','Pakistan','92'],['BD','Bangladesh','880'],['ID','Indonésie','62'],['MY','Malaisie','60'],
+    ['PH','Philippines','63'],['LK','Sri Lanka','94'],['AE','Émirats arabes unis','971'],['SA','Arabie saoudite','966'],
+    ['QA','Qatar','974'],['LB','Liban','961'],['CN','Chine','86'],['JP','Japon','81'],['AU','Australie','61']
+  ].map(([iso,name,dial]) => ({iso,name,dial,flag:String.fromCodePoint(...[...iso].map(c=>0x1F1A5+c.charCodeAt(0)))}));
+  let country = C[0];
+  try {
+    const saved = localStorage.getItem('am_cc');
+    const region = (navigator.language||'').split('-')[1];
+    country = C.find(c=>c.iso===saved) || C.find(c=>c.iso===region) || C.find(c=>c.iso==='KE') || C[0];
+  } catch {}
+  const dd = $('#dd'), ddList = $('#ddList'), ddSearch = $('#ddSearch'), ccBtn = $('#ccBtn');
+  let ddItems = [], ddIdx = 0;
+  function setCountry(c){
+    country = c; $('#ccFlag').textContent = c.flag; $('#ccDial').textContent = '+'+c.dial;
+    try{ localStorage.setItem('am_cc', c.iso) }catch{}
+    updatePreview();
+  }
+  function renderDD(q=''){
+    q = q.trim().toLowerCase().replace(/^\+/,'');
+    const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    ddItems = C.filter(c=>!q || norm(c.name).includes(norm(q)) || c.dial.startsWith(q) || c.iso.toLowerCase()===q);
+    ddIdx = 0;
+    ddList.innerHTML = ddItems.length ? '' : '<div class="empty">No country found</div>';
+    ddItems.forEach((c,i)=>{
+      const li=document.createElement('li'); li.setAttribute('role','option');
+      li.innerHTML=`<span class="flag">${c.flag}</span><span></span><span class="dc">+${c.dial}</span>`;
+      li.children[1].textContent=c.name;
+      li.onclick=()=>{ setCountry(c); closeDD(); $('#num').focus(); };
+      if(i===0) li.classList.add('act');
+      ddList.appendChild(li);
+    });
+  }
+  function openDD(){ dd.classList.add('open'); ccBtn.setAttribute('aria-expanded','true'); ddSearch.value=''; renderDD(); setTimeout(()=>ddSearch.focus(),10); }
+  function closeDD(){ dd.classList.remove('open'); ccBtn.setAttribute('aria-expanded','false'); }
+  ccBtn.onclick = e => { e.stopPropagation(); dd.classList.contains('open') ? closeDD() : openDD(); };
+  dd.onclick = e => e.stopPropagation();
+  document.addEventListener('click', closeDD);
+  ddSearch.oninput = () => renderDD(ddSearch.value);
+  ddSearch.onkeydown = e => {
+    const lis = [...ddList.querySelectorAll('li')];
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); ddIdx=(ddIdx+(e.key==='ArrowDown'?1:-1)+lis.length)%lis.length; lis.forEach((l,i)=>l.classList.toggle('act',i===ddIdx)); lis[ddIdx]?.scrollIntoView({block:'nearest'}); }
+    if(e.key==='Enter'){ e.preventDefault(); if(ddItems[ddIdx]){ setCountry(ddItems[ddIdx]); closeDD(); $('#num').focus(); } }
+    if(e.key==='Escape'){ closeDD(); ccBtn.focus(); }
+  };
+  const inp = $('#num'), phone = $('#phone'), preview = $('#preview');
+  function fullNumber(){
+    let local = inp.value.replace(/\D/g,'');
+    if (/^\+|^00/.test(inp.value.trim())) {
+      const digits = inp.value.replace(/\D/g,'').replace(/^00/,'');
+      const match = [...C].sort((a,b)=>b.dial.length-a.dial.length).find(c=>digits.startsWith(c.dial));
+      if (match) { setCountry(match); inp.value = digits.slice(match.dial.length); local = inp.value; }
+    }
+    local = local.replace(/^0+/,'');
+    if (local.length >= 10 && local.startsWith(country.dial) && local.length - country.dial.length >= 7) local = local.slice(country.dial.length);
+    return { local, full: country.dial + local };
+  }
+  function updatePreview(){
+    const { local, full } = fullNumber();
+    preview.classList.remove('bad'); phone.classList.remove('err');
+    preview.children[0].textContent = local ? 'Full number:' : 'Pick your country then enter your number.';
+    $('#full').textContent = local ? '+'+country.dial+' '+local.replace(/(\d{2,4})(?=(\d{2,4})+$)/g,'$1 ') : '';
+    return full;
+  }
+  inp.addEventListener('input', () => {
+    if (!/^\s*(\+|00)/.test(inp.value)) inp.value = inp.value.replace(/[^\d\s]/g,'');
+    updatePreview();
+  });
+  inp.addEventListener('focus', ()=>{ if(innerWidth<700) setTimeout(()=>$('#phone').scrollIntoView({block:'center',behavior:'smooth'}),300); });
+  function setErr(msg){
+    phone.classList.remove('err'); void phone.offsetWidth; phone.classList.add('err');
+    preview.classList.add('bad'); preview.children[0].textContent = msg; $('#full').textContent='';
+    inp.focus();
+  }
+  let pollT=null, timerT=null, loadT=null, currentCode='', currentNum='';
+  function show(id){
+    ['vForm','vLoad','vCode','vDone'].forEach(v => $('#'+v).classList.toggle('show', v===id));
+    const step = {vForm:1,vLoad:2,vCode:2,vDone:3}[id];
+    ['#s1','#s2','#s3'].forEach((s,i)=>{ const el=$(s); el.classList.toggle('on', i+1===step); el.classList.toggle('done', i+1<step); el.querySelector('b').textContent = i+1<step ? '✓' : i+1; });
+    if (id === 'vDone') $('#s3').classList.add('done'), $('#s3 b').textContent='✓';
+  }
+  function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2600); }
+  const nf = new Intl.NumberFormat('en-US');
+  function fmtUp(s){ const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60); return d?`${d}d ${h}h`:h?`${h}h ${m}m`:`${m}m`; }
+  const API_BASE = CFG.apiBase || 'http://localhost:3000/api';
+  const DEMO_MODE = CFG.demoMode !== false;
+  let maintenance = false;
+  let pairingMode = CFG.mode || 'free';
+  async function stats(){
+    try{
+      const d = DEMO_MODE
+        ? { connected: Math.floor(Math.random()*5)+1, sessions: Math.floor(Math.random()*20)+5, capacity: 50, totalConnections: Math.floor(Math.random()*100)+50, uptime: 86400*3+3600*2, maintenance: false }
+        : await (await fetch(API_BASE+'/stats',{cache:'no-store'})).json();
+      $('#kConn').textContent = nf.format(d.connected);
+      $('#kSess').textContent = nf.format(d.sessions);
+      $('#kCap').textContent = d.capacity;
+      $('#kTotal').textContent = nf.format(d.totalConnections);
+      const pct = Math.min(100, d.sessions / d.capacity * 100), bar = $('#kBar');
+      bar.style.width = pct+'%'; bar.className = pct>=100?'full':pct>=80?'mid':'';
+      $('#up').textContent = fmtUp(d.uptime);
+      maintenance = d.maintenance;
+      const full = d.sessions >= d.capacity;
+      const dot = $('#navDot');
+      dot.className = 'dot' + (maintenance||full ? ' warn' : '');
+      $('#navStatus').textContent = maintenance ? 'Maintenance' : full ? 'Full' : `${d.connected} bots online`;
+      const b = $('#banner');
+      if (maintenance) { b.className='banner show warn'; b.textContent='🛠️ Pairing is in maintenance. Come back later.'; }
+      else b.className='banner';
+      $('#go').disabled = maintenance;
+    }catch{ $('#navDot').className='dot off'; $('#navStatus').textContent='Offline'; }
+  }
+  stats(); setInterval(stats, CFG.statsInterval || 15000);
+  function loadingAnim(){
+    const lis = $$('#ll li'); lis.forEach(l=>{l.className='';l.querySelector('.b').textContent=''}); let i=0;
+    lis[0].className='cur';
+    loadT = setInterval(()=>{ if(i < lis.length-1){ lis[i].className='done'; lis[i].querySelector('.b').textContent='✓'; lis[++i].className='cur'; } }, 2200);
+  }
+  function stopLoading(){ clearInterval(loadT); }
+  function renderCode(code){
+    const box=$('#code'); box.innerHTML=''; box.classList.remove('expired'); let k=0;
+    [...code].forEach(ch=>{
+      if(ch==='-'){ box.appendChild(document.createElement('em')); return; }
+      const s=document.createElement('span'); s.textContent=ch; s.style.animationDelay=(k++*55)+'ms'; box.appendChild(s);
+    });
+  }
+  function startTimer(sec){
+    clearInterval(timerT);
+    const end=Date.now()+sec*1000, C=50.27, p=$('#ringP');
+    const tick=()=>{
+      const left=Math.max(0,Math.round((end-Date.now())/1000));
+      p.style.strokeDashoffset = C*(1-left/sec);
+      p.style.stroke = left<30 ? 'var(--red)' : 'var(--amber)';
+      $('#timer').textContent = left ? `Expires in ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}` : 'Code expired — request a new code';
+      if(!left){ clearInterval(timerT); $('#code').classList.add('expired'); $('#regen').classList.remove('ghost'); $('#copy').classList.add('ghost'); }
+    };
+    tick(); timerT=setInterval(tick,1000);
+  }
+  function pollStatus(num){
+    clearInterval(pollT); const started=Date.now();
+    pollT=setInterval(async()=>{
+      if(Date.now()-started>(CFG.maxPollDuration || 360000)) return clearInterval(pollT);
+      try{
+        const d = DEMO_MODE ? {connected: true} : await (await fetch(API_BASE+'/status/'+num,{cache:'no-store'})).json();
+        if(d.connected){ clearInterval(pollT); clearInterval(timerT); $('#dNum').textContent='+'+num; show('vDone'); stats(); confetti(); }
+      }catch{}
+    }, CFG.pollInterval || 3000);
+  }
+  function showError(msg, warn){
+    $('#errBox').innerHTML = `<div class="alert${warn?' warn':''}"><span>${warn?'⏳':'⚠️'}</span><span></span></div>`;
+    $('#errBox .alert span:last-child').textContent = msg;
+  }
+  function reset(){ clearInterval(pollT); clearInterval(timerT); stopLoading(); $('#errBox').innerHTML=''; show('vForm'); inp.focus(); }
+  let chosenLang = 'en';
+  document.querySelectorAll('#langPick .langc').forEach(b=>{
+    b.addEventListener('click',()=>{
+      chosenLang = b.dataset.lang;
+      document.querySelectorAll('#langPick .langc').forEach(x=>{ x.classList.toggle('on', x===b); x.setAttribute('aria-checked', x===b?'true':'false'); });
+    });
+  });
+  async function requestCode(num){
+    const btn=$('#go'); btn.disabled=true; btn.innerHTML='<span class="spin"></span><span>Generating…</span>';
+    $('#errBox').innerHTML=''; show('vLoad'); loadingAnim();
+    try{
+      let code;
+      if (DEMO_MODE) {
+        await new Promise(r=>setTimeout(r,2500));
+        code = Math.random().toString(36).substring(2,6).toUpperCase() + '-' + Math.random().toString(36).substring(2,6).toUpperCase();
+      } else {
+        const r = await fetch(API_BASE+'/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({number:num,lang:chosenLang,mode:pairingMode})});
+        const d = await r.json();
+        if(!d.ok){
+          if(d.already){ $('#dNum').textContent='+'+num; show('vDone'); return; }
+          show('vForm'); showError(d.error||'An error occurred.', r.status===429||r.status===503); return;
+        }
+        code = d.code; currentNum = d.number || num;
+      }
+      stopLoading();
+      currentCode=code; currentNum=num;
+      $('#cNum').textContent='+'+num; renderCode(code);
+      $('#regen').classList.add('ghost'); $('#copy').classList.remove('ghost'); $('#copy').textContent='Copy code';
+      show('vCode'); startTimer(CFG.codeExpiry || 120); pollStatus(num);
+    }catch{
+      stopLoading(); show('vForm'); showError('Could not reach the server. Check your connection and retry.');
+    }finally{
+      btn.disabled=maintenance; btn.innerHTML='<span>Get my code</span><span aria-hidden="true">→</span>';
+    }
+  }
+  $('#vForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const { local, full } = fullNumber();
+    if(!local) return setErr('Enter your WhatsApp number.');
+    if(full.length < 8) return setErr('Number too short. Check it.');
+    if(full.length > 15) return setErr('Number too long. Check the country selected.');
+    requestCode(full);
+  });
+  async function copyCode(){
+    if($('#code').classList.contains('expired')) return toast('This code has expired, request a new one');
+    const raw=currentCode.replace(/-/g,'');
+    try{ await navigator.clipboard.writeText(raw) }catch{ const t=document.createElement('textarea'); t.value=raw; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    $('#copy').textContent='✓ Copied'; toast('Code copied — paste it in WhatsApp');
+    navigator.vibrate?.(30);
+    setTimeout(()=>$('#copy').textContent='Copy code',2000);
+  }
+  $('#copy').onclick = copyCode;
+  $('#code').onclick = copyCode;
+  $('#regen').onclick = () => { clearInterval(pollT); clearInterval(timerT); requestCode(currentNum); };
+  $('#again').onclick = reset;
+  $('#again2').onclick = () => { inp.value=''; updatePreview(); reset(); };
+  const modeBadge = $('#modeBadge');
+  if (modeBadge) {
+    modeBadge.textContent = pairingMode === 'free' ? 'FREE MODE' : 'AUTH MODE';
+    modeBadge.className = 'mode-badge ' + (pairingMode === 'free' ? 'free' : 'auth');
+  }
+  setCountry(country);
+  $('#yr').textContent = new Date().getFullYear();
+  const mcta=$('#mcta');
+  new IntersectionObserver(([e])=>mcta.classList.toggle('show',!e.isIntersecting && window.scrollY>200 && document.activeElement!==inp)).observe($('#pair'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12});
+  $$('.reveal').forEach((el,i)=>{ el.style.transitionDelay=(i%6*60)+'ms'; io.observe(el); });
+  function confetti(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const card=$('#pair').getBoundingClientRect();
+    for(let i=0;i<40;i++){
+      const s=document.createElement('i');
+      s.style.cssText=`position:fixed;z-index:70;left:${card.left+card.width/2}px;top:${card.top+120}px;width:7px;height:11px;border-radius:2px;background:${['#3b82f6','#fff','#22c55e','#60a5fa'][i%4]};pointer-events:none`;
+      document.body.appendChild(s);
+      const a=Math.random()*Math.PI*2, v=120+Math.random()*180;
+      s.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v+160}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:1100+Math.random()*600,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>s.remove();
+    }
+  }
+  const cv=$('#web'), ctx=cv.getContext('2d'); let W,H,pts=[],mouse={x:-999,y:-999},running=true;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){
+    const dpr=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight;
+    cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+'px'; cv.style.height=H+'px'; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const mobile=W<700||matchMedia('(pointer:coarse)').matches; const n=Math.round(Math.min(mobile?34:80,W*H/(mobile?14000:18000)));
+    pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22}));
+  }
+  function frame(){
+    if(!running) return;
+    ctx.clearRect(0,0,W,H);
+    for(const p of pts){ p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1; }
+    for(let i=0;i<pts.length;i++){
+      const a=pts[i];
+      for(let j=i+1;j<pts.length;j++){
+        const b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
+        if(d<19600){ ctx.strokeStyle=`rgba(59,130,246,${.12*(1-Math.sqrt(d)/140)})`; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+      }
+      const mx=a.x-mouse.x,my=a.y-mouse.y,md=mx*mx+my*my;
+      if(md<40000){ ctx.strokeStyle=`rgba(96,165,250,${.32*(1-Math.sqrt(md)/200)})`; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke(); }
+      ctx.fillStyle='rgba(59,130,246,.5)'; ctx.beginPath(); ctx.arc(a.x,a.y,1.3,0,7); ctx.fill();
+    }
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  let lastW=innerWidth; addEventListener('resize',()=>{ if(innerWidth!==lastW){ lastW=innerWidth; size(); } else { H=innerHeight; const dpr=Math.min(devicePixelRatio||1,2); cv.height=H*dpr; cv.style.height=H+'px'; ctx.setTransform(dpr,0,0,dpr,0,0);} });
+  addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+  document.addEventListener('visibilitychange',()=>{ running=!document.hidden; if(running&&!reduce) requestAnimationFrame(frame); });
+  size(); frame();
+})();
+</script>
+</body>
+</html>
