@@ -3,8 +3,8 @@
 // Real secrets (PAIRING_AUTH_TOKEN) go in Vercel Environment Variables
 
 window.PAIRING_CONFIG = {
-  // Pairing mode: 'free' = anyone can pair, 'authenticated' = requires verification
-  mode: 'free',  // Change to 'authenticated' to require token
+  // Pairing mode: 'free' = anyone can pair, 'authenticated' = requires token
+  mode: 'free',
 
   // API base URL - update this to your deployed bot panel URL
   // For local dev: 'http://localhost:3000/api'
@@ -18,5 +18,18 @@ window.PAIRING_CONFIG = {
   maxRetries: 3,
 
   // Pairing code expiry (seconds)
-  codeExpiry: 300,
+  codeExpiry: 120,
+
+  // Bot name and branding
+  botName: 'AMOLLODEV AGENT',
+  botVersion: 'V2.19.0',
+
+  // Stats refresh interval (ms)
+  statsInterval: 15000,
+
+  // Polling interval for connection status (ms)
+  pollInterval: 3000,
+
+  // Max polling duration (ms)
+  maxPollDuration: 360000,
 };
