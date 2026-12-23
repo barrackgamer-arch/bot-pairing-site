@@ -1,5 +1,4 @@
 {
-  "frameworkPreset": "static",
   "headers": [
     {
       "source": "/(.*)",
