@@ -1,0 +1,30 @@
+# Environment files (never commit)
+.env
+.env.local
+.env.example
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# Logs
+*.log
+logs/
+
+# Bot data sessions
+session/
+sessions/
+
+# Pairing data
+pairing-data/
+pairing-keys/
+
+# Vercel specific
+.vercel/
+.vercel/project.json
+
+# Hide IDE folder settings
+.vscode/
+.idea/
+
+# Config override (production uses env vars)
