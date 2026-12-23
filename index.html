@@ -1,172 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AMOLLODEV AGENT - Bot Pairing Dashboard</title>
-    <meta name="description" content="Bot pairing and connection management">
-    <link rel="icon" type="image/svg+xml" href="favicon.ico">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AMOLLODEV AGENT — Connect your bot</title>
+<meta name="description" content="Connect AMOLLODEV AGENT to your WhatsApp in 30 seconds with a pairing code. Free, no QR code.">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="wal">
-        <header class="topbar">
-            <div class="topbar-inner">
-                <a href="index.html" class="logo">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-12S17.52 2 12 2zm-4 9.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zm4.5-5.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zm0 9.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/>
-                    </svg>
-                    AMOLLODEV AGENT
-                </a>
-                <nav>
-                    <a href="index.html">Home</a>
-                    <a href="pairing.html" class="active">Pairing</a>
-                    <a href="stats.html">Stats</a>
-                    <a href="settings.html">Settings</a>
-                </nav>
-            </div>
-        </header>
+<canvas id="web" aria-hidden="true"></canvas>
+<div class="bg-glow"></div><div class="grain"></div>
 
-        <main class="container">
-            <section class="pairing-hero">
-                <div class="hero-content">
-                    <h1>🤝 Bot Pairing Dashboard</h1>
-                    <p>Manage your AMOLLODEV AGENT bot pairings and connections</p>
-                </div>
-            </section>
+<div class="banner" id="banner" role="status"></div>
 
-            <section class="pairing-status" id="statusSection">
-                <div class="section-header">
-                    <h2>📊 Current Pairing Status</h2>
-                </div>
-                <div class="status-grid">
-                    <div class="status-card" id="activePairsCard">
-                        <div class="status-value" id="activePairsValue">0</div>
-                        <div class="status-label">Active Pairings</div>
-                    </div>
-                    <div class="status-card" id="totalSentCard">
-                        <div class="status-value" id="totalSentValue">0</div>
-                        <div class="status-label">Codes Sent</div>
-                    </div>
-                    <div class="status-card" id="totalReceivedCard">
-                        <div class="status-value" id="totalReceivedValue">0</div>
-                        <div class="status-label">Codes Received</div>
-                    </div>
-                </div>
-            </section>
+<header>
+  <div class="nav">
+    <a class="brand" href="#top"><img src="/logo.png" alt="" onerror="this.style.display='none'"><span>AMOLLODEV <b>AGENT</b></span></a>
+    <nav><a href="#features">Features</a><a href="#how">Steps</a><a href="#faq">FAQ</a></nav>
+    <span class="status"><i class="dot" id="navDot"></i><span id="navStatus">Connecting…</span></span>
+    <a class="cta-sm" href="#pair">Connect</a>
+  </div>
+</header>
 
-            <section class="pairing-actions" id="actionsSection" style="display: none;">
-                <div class="section-header">
-                    <h2>⚡ Pairing Actions</h2>
-                </div>
-                <div class="action-grid">
-                    <div class="action-card">
-                        <h3>🆕 Generate New Pairing</h3>
-                        <p>Generate a new WhatsApp pairing code</p>
-                        <div class="input-group">
-                            <input type="tel" id="pairPhone" placeholder="Phone number (with country code)">
-                            <button class="btn-primary" onclick="generatePairing()">Generate</button>
-                        </div>
-                        <div class="response-message" id="pairResponse"></div>
-                    </div>
-                    
-                    <div class="action-card">
-                        <h3>👀 View My Pairings</h3>
-                        <p>See all active pairings</p>
-                        <button class="btn-secondary" onclick="viewMyPairings()">Load Pairings</button>
-                        <div class="response-message" id="pairsResponse"></div>
-                    </div>
-                    
-                    <div class="action-card">
-                        <h3>🗑️ Unpair</h3>
-                        <p>Remove an active pairing</p>
-                        <div class="input-group">
-                            <input type="number" id="unpairIndex" placeholder="Pairing index to remove">
-                            <button class="btn-primary" onclick="removePairing()">Unpair</button>
-                        </div>
-                        <div class="response-message" id="unpairResponse"></div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="pairing-details" id="detailsSection" style="display: none;">
-                <div class="section-header">
-                    <h2>📋 Pairing Details</h2>
-                </div>
-                <div class="details-content" id="detailsContent">
-                    <!-- Pairing details will be loaded here -->
-                </div>
-            </section>
-        </main>
-
-        <footer>
-            <div class="footer-content">
-                <p>&copy; 2026 AMOLLODEV AGENT. All rights reserved.</p>
-                <p>Version 2.19.1 · Telegram & WhatsApp Bot</p>
-            </div>
-        </footer>
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-copy reveal">
+      <span class="eyebrow">🤖 Multi-platform Telegram + WhatsApp bot · V2</span>
+      <h1>Your WhatsApp,<br><span class="accent">in agent mode.</span></h1>
+      <p class="lead">Enter your number, receive a code, paste it in WhatsApp. Your bot is online in under 30 seconds — no QR code, no install.</p>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>100 % free</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>No QR code</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>Disconnect in 1 click</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="n" id="kConn"><span class="skel"></span></div><div class="l">Bots online</div></div>
+        <div class="kpi"><div class="n"><span id="kSess"><span class="skel"></span></span><small>/<span id="kCap">50</span></small></div><div class="l">Slots used</div><div class="bar"><i id="kBar"></i></div></div>
+        <div class="kpi"><div class="n" id="kTotal"><span class="skel"></span></div><div class="l">Pairings</div></div>
+      </div>
     </div>
 
-    <script>
-        // API base URL - connect to your bot's panel/portal API
-        const API_BASE = 'http://localhost:3000/api'; // or your deployed panel URL
-        
-        // Check if running in demo mode (no backend)
-        const DEMO_MODE = !window.location.hostname || window.location.hostname === 'localhost';
-        
-        // State
-        let activePairs = [];
-        let myPairs = [];
-        let pairingMode = 'free'; // 'free' = anyone can pair, 'authenticated' = requires verification
-        
-        // Initialize on load
-        document.addEventListener('DOMContentLoaded', () => {
-            refreshStatus();
-            viewMyPairings();
-        });
-        
-        // Refresh status indicators
-        async function refreshStatus() {
-            try {
-                if (DEMO_MODE) {
-                    // Demo mode - show simulated data
-                    document.getElementById('activePairsValue').textContent = Math.floor(Math.random() * 5) + 1;
-                    document.getElementById('totalSentValue').textContent = Math.floor(Math.random() * 50) + 1;
-                    document.getElementById('totalReceivedValue').textContent = Math.floor(Math.random() * 30) + 1;
-                } else {
-                    // Real API calls
-                    const [statusResp, pairsResp] = await Promise.all([
-                        fetch(`${API_BASE}/status`, { method: 'GET' }),
-                        fetch(`${API_BASE}/my-pairs`, { method: 'GET' })
-                    ]);
-                    
-                    const statusData = await statusResp.json();
-                    const pairsData = await pairsResp.json();
-                    
-                    if (statusResp.ok) {
-                        document.getElementById('activePairsValue').textContent = statusData.activePairings || 0;
-                        document.getElementById('totalSentValue').textContent = statusData.codesSent || 0;
-                        document.getElementById('totalReceivedValue').textContent = statusData.codesReceived || 0;
-                    }
-                    
-                    if (pairsResp.ok) {
-                        myPairs = pairsData.pairs || [];
-                        renderMyPairings();
-                    }
-                }
-            } catch (error) {
-                console.error('Error refreshing status:', error);
-                // Fallback to demo mode
-                document.getElementById('activePairsValue').textContent = '?';
-                document.getElementById('totalSentValue').textContent = '?';
-                document.getElementById('totalReceivedValue').textContent = '?';
-            }
-        }
-        
-        // Generate new pairing code
-        async function generatePairing() {
-            const phoneInput = document.getElementById('pairPhone');
-            const phone = phoneInput.value.trim();
-            const responseDiv = document.getElementById('pairResponse');
-            
-            if (!phone) {
+    <div class="card reveal" id="pair">
+      <div class="card-head">
+        <img src="/logo.png" alt="Logo" onerror="this.style.display='none'">
+        <div><h2>Connect my bot</h2><p>Pair by code — takes 30 seconds</p></div>
+      </div>
+      <div class="steps-ind" aria-hidden="true">
+        <div class="s on" id="s1"><b>1</b>Number</div><hr>
+        <div class="s" id="s2"><b>2</b>Code</div><hr>
+        <div class="s" id="s3"><b>3</b>Connected</div>
+      </div>
+
+      <form class="view show" id="vForm" novalidate>
+        <div id="errBox"></div>
+        <label class="lbl" for="num">Your WhatsApp number</label>
+        <div class="phone" id="phone">
+          <button type="button" class="cc" id="ccBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose country">
+            <span class="flag" id="ccFlag">🇰🇪</span><span id="ccDial">+254</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <input id="num" inputmode="tel" autocomplete="tel-national" placeholder="712 345 678" maxlength="22">
+          <div class="dd" id="dd">
+            <input id="ddSearch" placeholder="Search country or dial code…" autocomplete="off" aria-label="Search country">
+            <ul id="ddList" role="listbox"></ul>
+          </div>
+        </div>
+        <div class="preview" id="preview"><span>Pick your country then enter your number.</span><span class="full" id="full"></span></div>
+        <label class="lbl" style="margin-top:16px">Bot language</label>
+        <div class="langpick" id="langPick" role="radiogroup" aria-label="Bot language">
+          <button type="button" class="langc on" data-lang="en" role="radio" aria-checked="true">🇬🇧 English</button>
+          <button type="button" class="langc" data-lang="fr" role="radio" aria-checked="false">🇫🇷 Français</button>
+          <button type="button" class="langc" data-lang="es" role="radio" aria-checked="false">🇪🇸 Español</button>
+          <button type="button" class="langc" data-lang="id" role="radio" aria-checked="false">🇮🇩 Indonesia</button>
+          <button type="button" class="langc" data-lang="ht" role="radio" aria-checked="false">🇭🇹 Kreyòl</button>
+        </div>
+        <p class="preview" style="margin-top:8px"><span>You can change it anytime with <b>.lang</b> on WhatsApp.</span></p>
+        <button class="btn" id="go" type="submit"><span>Get my code</span><span aria-hidden="true">→</span></button>
+        <p class="legal">By continuing, the bot will be added as a linked device on your WhatsApp.</p>
+      </form>
+
+      <div class="view loading" id="vLoad" aria-live="polite">
+        <div class="radar"><img src="/logo.png" alt="" onerror="this.style.display='none'"></div>
+        <ul id="ll">
+          <li><span class="b"></span>Connecting to WhatsApp servers</li>
+          <li><span class="b"></span>Creating your secure session</li>
+          <li><span class="b"></span>Generating pairing code</li>
+        </ul>
+      </div>
+
+      <div class="view codebox" id="vCode">
+        <div class="k">Pairing code for <b id="cNum"></b></div>
+        <div class="code" id="code" title="Tap to copy" aria-live="polite"></div>
+        <div class="ring" id="ring"><svg viewBox="0 0 20 20"><circle class="t" cx="10" cy="10" r="8"/><circle class="p" id="ringP" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="0"/></svg><span id="timer">Expires in 2:00</span></div>
+        <div class="row">
+          <button class="btn sm" id="copy" type="button">Copy code</button>
+          <button class="btn sm ghost" id="regen" type="button">New code</button>
+        </div>
+        <div class="howto">
+          <h4>On your phone, in WhatsApp:</h4>
+          <ol>
+            <li><span>Open <b>Settings</b> (or ⋮ on Android)</span></li>
+            <li><span>Tap <b>Linked devices</b> → <b>Link a device</b></span></li>
+            <li><span>Choose <b>Link with phone number</b></span></li>
+            <li><span>Enter the code above. Tip: WhatsApp often sends you a notification to enter it directly.</span></li>
+          </ol>
+        </div>
+        <div class="waiting"><span class="spin"></span>Waiting for your connection…</div>
+        <button class="link" id="again" type="button">Change number</button>
+      </div>
+
+      <div class="view success" id="vDone">
+        <div class="check"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div>
+        <h3>Bot connected!</h3>
+        <p>AMOLLODEV AGENT is active on <b id="dNum"></b>. Check your WhatsApp — a welcome message is waiting.</p>
+        <div class="cmds">
+          <div><code>.menu</code>All commands</div>
+          <div><code>.vv</code>View once</div>
+          <div><code>.antivv on</code>Auto view-once</div>
+          <div><code>.antidelete</code>Deleted messages</div>
+        </div>
+        <button class="btn ghost" id="again2" type="button">Connect another number</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-title reveal">
+        <span class="eyebrow">⚡ 122+ commands</span>
+        <h2>Everything you need in one bot</h2>
+        <p>Protection, media, group management and AI. Type <span class="inline-code">.menu</span> in WhatsApp to see everything.</p>
+      </div>
+      <div class="grid">
+        <div class="feat reveal"><div
